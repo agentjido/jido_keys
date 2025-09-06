@@ -123,4 +123,34 @@ defmodule KagiTest do
       end)
     end
   end
+
+  describe "put/2" do
+    test "sets values in session store" do
+      start_kagi_server()
+      
+      assert Kagi.put(:test_session_key, "session_value") == :ok
+      assert Kagi.get(:test_session_key) == "session_value"
+      
+      assert Kagi.put("string_key", "string_value") == :ok
+      assert Kagi.get("string_key") == "string_value"
+    end
+
+    test "overwrites existing values" do
+      start_kagi_server()
+      
+      assert Kagi.put(:overwrite_key, "original") == :ok
+      assert Kagi.get(:overwrite_key) == "original"
+      
+      assert Kagi.put(:overwrite_key, "updated") == :ok
+      assert Kagi.get(:overwrite_key) == "updated"
+    end
+
+    test "normalizes keys consistently with get" do
+      start_kagi_server()
+      
+      assert Kagi.put("Test-Key_123", "normalized") == :ok
+      assert Kagi.get(:test_key_123) == "normalized"
+      assert Kagi.get("test_key_123") == "normalized"
+    end
+  end
 end

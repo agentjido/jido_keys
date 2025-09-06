@@ -120,6 +120,23 @@ defmodule Kagi do
   defp not_empty?(_), do: true
 
   @doc """
+  Sets a configuration value in the session store.
+
+  ## Examples
+
+      iex> Kagi.put(:my_test_key, "test_value")
+      :ok
+
+      iex> Kagi.put("another_key", "another_value")
+      :ok
+
+  """
+  @spec put(key(), String.t()) :: :ok
+  def put(key, value) when is_binary(value) do
+    GenServer.call(Kagi.Server, {:put, key, value})
+  end
+
+  @doc """
   Reloads configuration from environment variables and files.
 
   Optional opts can be provided for future extensions.

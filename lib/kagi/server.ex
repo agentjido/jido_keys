@@ -68,6 +68,13 @@ defmodule Kagi.Server do
   end
 
   @impl true
+  def handle_call({:put, key, value}, _from, %{env_table: env_table} = state) do
+    normalized_key = normalize_key(key)
+    :ets.insert(env_table, {normalized_key, value})
+    {:reply, :ok, state}
+  end
+
+  @impl true
   def handle_cast({:reload, _opts}, %{env_table: env_table} = state) do
     :ets.delete_all_objects(env_table)
 
