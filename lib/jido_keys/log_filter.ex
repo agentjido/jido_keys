@@ -1,4 +1,4 @@
-defmodule Kagi.LogFilter do
+defmodule JidoKeys.LogFilter do
   @moduledoc """
   Logger filter to redact sensitive information from log messages.
 
@@ -10,7 +10,7 @@ defmodule Kagi.LogFilter do
 
   The filter can be configured via application config:
 
-      config :kagi, Kagi.LogFilter,
+      config :jido_keys, JidoKeys.LogFilter,
         enabled: true,
         redaction_text: "[REDACTED]"
 
@@ -19,7 +19,7 @@ defmodule Kagi.LogFilter do
   To use this filter, add it to your Logger configuration:
 
       config :logger, :console,
-        metadata_filter: {Kagi.LogFilter, :filter}
+        metadata_filter: {JidoKeys.LogFilter, :filter}
 
   ## Detection Patterns
 
@@ -120,10 +120,10 @@ defmodule Kagi.LogFilter do
 
   ## Examples
 
-      iex> Kagi.LogFilter.redact_secrets("API_KEY=sk-1234567890")
+      iex> JidoKeys.LogFilter.redact_secrets("API_KEY=sk-1234567890")
       "API_KEY=[REDACTED]"
 
-      iex> Kagi.LogFilter.redact_secrets("Normal log message")
+      iex> JidoKeys.LogFilter.redact_secrets("Normal log message")
       "Normal log message"
 
   """
@@ -177,7 +177,7 @@ defmodule Kagi.LogFilter do
   ## Examples
 
       iex> metadata = %{api_key: "secret", normal_key: "value"}
-      iex> Kagi.LogFilter.redact_metadata(metadata)
+      iex> JidoKeys.LogFilter.redact_metadata(metadata)
       %{api_key: "[REDACTED]", normal_key: "value"}
 
   """
@@ -219,13 +219,13 @@ defmodule Kagi.LogFilter do
 
   ## Examples
 
-      iex> Kagi.LogFilter.sensitive_key?("api_key")
+      iex> JidoKeys.LogFilter.sensitive_key?("api_key")
       true
 
-      iex> Kagi.LogFilter.sensitive_key?(:password)
+      iex> JidoKeys.LogFilter.sensitive_key?(:password)
       true
 
-      iex> Kagi.LogFilter.sensitive_key?("user_name")
+      iex> JidoKeys.LogFilter.sensitive_key?("user_name")
       false
 
   """
@@ -251,13 +251,13 @@ defmodule Kagi.LogFilter do
 
   ## Examples
 
-      iex> Kagi.LogFilter.enabled?()
+      iex> JidoKeys.LogFilter.enabled?()
       true
 
   """
   @spec enabled?() :: boolean()
   def enabled? do
-    Application.get_env(:kagi, __MODULE__, [])
+    Application.get_env(:jido_keys, __MODULE__, [])
     |> Keyword.get(:enabled, true)
   end
 
@@ -266,13 +266,13 @@ defmodule Kagi.LogFilter do
 
   ## Examples
 
-      iex> Kagi.LogFilter.get_redaction_text()
+      iex> JidoKeys.LogFilter.get_redaction_text()
       "[REDACTED]"
 
   """
   @spec get_redaction_text() :: String.t()
   def get_redaction_text do
-    Application.get_env(:kagi, __MODULE__, [])
+    Application.get_env(:jido_keys, __MODULE__, [])
     |> Keyword.get(:redaction_text, @redaction_text)
   end
 
@@ -286,19 +286,19 @@ defmodule Kagi.LogFilter do
 
   ## Examples
 
-      iex> Kagi.LogFilter.configure(enabled: false)
+      iex> JidoKeys.LogFilter.configure(enabled: false)
       :ok
 
-      iex> Kagi.LogFilter.configure(redaction_text: "***HIDDEN***")
+      iex> JidoKeys.LogFilter.configure(redaction_text: "***HIDDEN***")
       :ok
 
   """
   @spec configure(keyword()) :: :ok
   def configure(opts \\ []) do
-    current_config = Application.get_env(:kagi, __MODULE__, [])
+    current_config = Application.get_env(:jido_keys, __MODULE__, [])
     new_config = Keyword.merge(current_config, opts)
 
-    Application.put_env(:kagi, __MODULE__, new_config)
+    Application.put_env(:jido_keys, __MODULE__, new_config)
 
     :ok
   end

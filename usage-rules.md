@@ -1,6 +1,6 @@
-# Kagi Usage Rules
+# JidoKeys Usage Rules
 
-Kagi is a centralized configuration and secret management system for Elixir applications, optimized for LLM API keys and Livebook environments.
+JidoKeys is a centralized configuration and secret management system for Elixir applications, optimized for LLM API keys and Livebook environments.
 
 ## Core Principles
 
@@ -13,31 +13,31 @@ Kagi is a centralized configuration and secret management system for Elixir appl
 
 ### Configuration Retrieval
 
-**ALWAYS use `Kagi.get/2` or `Kagi.get!/1` for retrieving configuration values:**
+**ALWAYS use `JidoKeys.get/2` or `JidoKeys.get!/1` for retrieving configuration values:**
 
 ```elixir
 # Correct - with default value
-api_key = Kagi.get(:openai_api_key, "fallback_key")
+api_key = JidoKeys.get(:openai_api_key, "fallback_key")
 
 # Correct - without default (returns nil if not found)
-api_key = Kagi.get(:openai_api_key)
+api_key = JidoKeys.get(:openai_api_key)
 
 # Correct - raises ArgumentError if not found
-api_key = Kagi.get!(:openai_api_key)
+api_key = JidoKeys.get!(:openai_api_key)
 ```
 
 ### Checking Configuration
 
-**USE `Kagi.has?/1` and `Kagi.has_value?/1` for validation:**
+**USE `JidoKeys.has?/1` and `JidoKeys.has_value?/1` for validation:**
 
 ```elixir
 # Check if key exists (even if empty)
-if Kagi.has?(:openai_api_key) do
+if JidoKeys.has?(:openai_api_key) do
   # Key exists
 end
 
 # Check if key has meaningful value (not nil or empty string)
-if Kagi.has_value?(:openai_api_key) do
+if JidoKeys.has_value?(:openai_api_key) do
   # Key has actual value
 end
 ```
@@ -48,23 +48,23 @@ end
 
 ```elixir
 # Correct - reload configuration
-Kagi.reload()
+JidoKeys.reload()
 
 # With options for future extensions
-Kagi.reload(force: true)
+JidoKeys.reload(force: true)
 ```
 
 **LIST available configuration keys:**
 
 ```elixir
 # Get all loaded keys
-keys = Kagi.list()
+keys = JidoKeys.list()
 ```
 
-**DO NOT directly access environment variables when using Kagi:**
+**DO NOT directly access environment variables when using JidoKeys:**
 
 ```elixir
-# Incorrect - bypasses Kagi's hierarchical lookup
+# Incorrect - bypasses JidoKeys's hierarchical lookup
 api_key = System.get_env("OPENAI_API_KEY")
 ```
 
@@ -74,13 +74,13 @@ api_key = System.get_env("OPENAI_API_KEY")
 
 ```elixir
 # Correct
-Kagi.get(:openai_api_key)
-Kagi.get(:anthropic_api_key)
-Kagi.get(:model_temperature)
+JidoKeys.get(:openai_api_key)
+JidoKeys.get(:anthropic_api_key)
+JidoKeys.get(:model_temperature)
 
 # Avoid - inconsistent with environment variable normalization
-Kagi.get(:OPENAI_API_KEY)
-Kagi.get(:"openai-api-key")
+JidoKeys.get(:OPENAI_API_KEY)
+JidoKeys.get(:"openai-api-key")
 ```
 
 ### Environment Variable Mapping
@@ -104,7 +104,7 @@ Kagi.get(:"openai-api-key")
 
 ```elixir
 # config/config.exs
-config :kagi, :keyring, %{
+config :jido_keys, :keyring, %{
   openai_api_key: System.get_env("OPENAI_API_KEY"),
   model_name: "gpt-4",
   temperature: 0.7
@@ -117,7 +117,7 @@ config :kagi, :keyring, %{
 
 ```elixir
 # In Livebook, set: LB_OPENAI_API_KEY=sk-123
-# Access as: Kagi.get(:openai_api_key)
+# Access as: JidoKeys.get(:openai_api_key)
 ```
 
 ## Security Rules
@@ -126,21 +126,21 @@ config :kagi, :keyring, %{
 
 ```elixir
 # Application configuration
-config :kagi, Kagi.LogFilter,
+config :jido_keys, JidoKeys.LogFilter,
   enabled: true,
   redaction_text: "[REDACTED]"
 
 # Logger integration
 config :logger, :console,
-  metadata_filter: {Kagi.LogFilter, :filter}
+  metadata_filter: {JidoKeys.LogFilter, :filter}
 ```
 
 **CONFIGURE log filter dynamically if needed:**
 
 ```elixir
 # Correct - use LogFilter module for configuration
-Kagi.LogFilter.configure(enabled: false)
-Kagi.LogFilter.configure(redaction_text: "***HIDDEN***")
+JidoKeys.LogFilter.configure(enabled: false)
+JidoKeys.LogFilter.configure(redaction_text: "***HIDDEN***")
 
 # Incorrect - manual logging of sensitive data
 Logger.info("API Key: #{api_key}")
@@ -150,7 +150,7 @@ Logger.info("API Key: #{api_key}")
 
 ```elixir
 # Correct - check if key has value
-if Kagi.has_value?(:openai_api_key) do
+if JidoKeys.has_value?(:openai_api_key) do
   # Proceed with API call
 else
   {:error, "API key not configured"}
@@ -178,18 +178,18 @@ api_key = "sk-1234567890"
 
 ## Error Handling
 
-**USE `Kagi.get!/1` for required configuration:**
+**USE `JidoKeys.get!/1` for required configuration:**
 
 ```elixir
 # Correct - raises ArgumentError with clear message if missing
-api_key = Kagi.get!(:openai_api_key)
+api_key = JidoKeys.get!(:openai_api_key)
 ```
 
-**PROVIDE meaningful defaults with `Kagi.get/2`:**
+**PROVIDE meaningful defaults with `JidoKeys.get/2`:**
 
 ```elixir
 # Correct - graceful fallback
-temperature = Kagi.get(:model_temperature, 0.7)
+temperature = JidoKeys.get(:model_temperature, 0.7)
 ```
 
 **CHECK for configuration completeness at startup:**
@@ -199,7 +199,7 @@ def validate_config! do
   required_keys = [:openai_api_key, :anthropic_api_key]
   
   Enum.each(required_keys, fn key ->
-    unless Kagi.has_value?(key) do
+    unless JidoKeys.has_value?(key) do
       raise ArgumentError, "Missing required configuration: #{key}"
     end
   end)

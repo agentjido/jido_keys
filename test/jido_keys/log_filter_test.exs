@@ -1,21 +1,21 @@
-defmodule Kagi.LogFilterTest do
+defmodule JidoKeys.LogFilterTest do
   @moduledoc """
-  Tests for the Kagi.LogFilter module.
+  Tests for the JidoKeys.LogFilter module.
   """
 
   use ExUnit.Case
 
-  alias Kagi.LogFilter
+  alias JidoKeys.LogFilter
 
   setup do
-    original_config = Application.get_env(:kagi, Kagi.LogFilter, [])
-    Application.put_env(:kagi, Kagi.LogFilter, enabled: true, redaction_text: "[REDACTED]")
+    original_config = Application.get_env(:jido_keys, JidoKeys.LogFilter, [])
+    Application.put_env(:jido_keys, JidoKeys.LogFilter, enabled: true, redaction_text: "[REDACTED]")
 
     on_exit(fn ->
       if original_config == [] do
-        Application.delete_env(:kagi, Kagi.LogFilter)
+        Application.delete_env(:jido_keys, JidoKeys.LogFilter)
       else
-        Application.put_env(:kagi, Kagi.LogFilter, original_config)
+        Application.put_env(:jido_keys, JidoKeys.LogFilter, original_config)
       end
     end)
 
@@ -32,7 +32,7 @@ defmodule Kagi.LogFilterTest do
     end
 
     test "passes through messages when disabled" do
-      Application.put_env(:kagi, Kagi.LogFilter, enabled: false)
+      Application.put_env(:jido_keys, JidoKeys.LogFilter, enabled: false)
 
       original_message = "API_KEY=sk-1234567890abcdef"
       event = {:info, self(), {Logger, original_message, %{}, []}}
@@ -69,7 +69,7 @@ defmodule Kagi.LogFilterTest do
 
   describe "configuration" do
     test "uses custom redaction text" do
-      Application.put_env(:kagi, Kagi.LogFilter, redaction_text: "***HIDDEN***")
+      Application.put_env(:jido_keys, JidoKeys.LogFilter, redaction_text: "***HIDDEN***")
 
       message = "API_KEY=sk-1234567890"
       result = LogFilter.redact_secrets(message)

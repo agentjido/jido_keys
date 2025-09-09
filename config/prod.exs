@@ -1,3 +1,3 @@
 import Config
 
-config :kagi, env: :prod
+config :jido_keys, env: :prod

@@ -1,6 +1,6 @@
 ExUnit.start(capture_log: true)
 
-defmodule Kagi.TestHelpers do
+defmodule JidoKeys.TestHelpers do
   @moduledoc false
 
   import ExUnit.Callbacks
@@ -63,22 +63,22 @@ defmodule Kagi.TestHelpers do
   end
 
   def with_app_config(config, callback) do
-    original_config = Application.get_env(:kagi, :keyring)
+    original_config = Application.get_env(:jido_keys, :keyring)
 
     try do
-      Application.put_env(:kagi, :keyring, config)
+      Application.put_env(:jido_keys, :keyring, config)
       callback.()
     after
       if original_config do
-        Application.put_env(:kagi, :keyring, original_config)
+        Application.put_env(:jido_keys, :keyring, original_config)
       else
-        Application.delete_env(:kagi, :keyring)
+        Application.delete_env(:jido_keys, :keyring)
       end
     end
   end
 
-  def start_kagi_server(opts \\ []) do
-    case GenServer.start_link(Kagi.Server, opts, name: Kagi.Server) do
+  def start_jido_keys_server(opts \\ []) do
+    case GenServer.start_link(JidoKeys.Server, opts, name: JidoKeys.Server) do
       {:ok, pid} ->
         register_cleanup_for_pid(pid)
         {:ok, pid}
@@ -99,9 +99,9 @@ defmodule Kagi.TestHelpers do
     end)
   end
 
-  def stop_kagi_server do
-    if Process.whereis(Kagi.Server) do
-      GenServer.stop(Kagi.Server, :normal, 1000)
+  def stop_jido_keys_server do
+    if Process.whereis(JidoKeys.Server) do
+      GenServer.stop(JidoKeys.Server, :normal, 1000)
     end
   end
 end

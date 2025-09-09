@@ -1,11 +1,11 @@
-defmodule Kagi.MixProject do
+defmodule JidoKeys.MixProject do
   use Mix.Project
 
   @version "0.1.0"
 
   def project do
     [
-      app: :kagi,
+      app: :jido_keys,
       version: @version,
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
@@ -13,10 +13,10 @@ defmodule Kagi.MixProject do
       aliases: aliases(),
 
       # Docs
-      name: "Kagi",
+      name: "JidoKeys",
       description: "Easy access to LLM API keys and environment configuration",
-      source_url: "https://github.com/agentjido/kagi",
-      homepage_url: "https://github.com/agentjido/kagi",
+      source_url: "https://github.com/agentjido/jido_keys",
+      homepage_url: "https://github.com/agentjido/jido_keys",
       package: package(),
       docs: docs()
     ]
@@ -25,7 +25,7 @@ defmodule Kagi.MixProject do
   def application do
     [
       extra_applications: [:logger, :telemetry],
-      mod: {Kagi.Application, []}
+      mod: {JidoKeys.Application, []}
     ]
   end
 
@@ -37,7 +37,8 @@ defmodule Kagi.MixProject do
       {:credo, "~> 1.6", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.0", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false},
-      {:doctor, "~> 0.22", only: :dev, runtime: false}
+      {:doctor, "~> 0.22", only: :dev, runtime: false},
+      {:rename_project, "~> 0.1.0"}
     ]
   end
 
@@ -47,7 +48,7 @@ defmodule Kagi.MixProject do
       maintainers: ["Mike Hostetler"],
       licenses: ["Apache-2.0"],
       links: %{
-        "GitHub" => "https://github.com/agentjido/kagi"
+        "GitHub" => "https://github.com/agentjido/jido_keys"
       }
     ]
   end
@@ -56,7 +57,7 @@ defmodule Kagi.MixProject do
     [
       main: "readme",
       source_ref: "v#{@version}",
-      source_url: "https://github.com/agentjido/kagi",
+      source_url: "https://github.com/agentjido/jido_keys",
       authors: ["Mike Hostetler <mike.hostetler@gmail.com>"],
       extras: [
         {"README.md", title: "Home"},

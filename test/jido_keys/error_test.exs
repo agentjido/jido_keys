@@ -1,11 +1,11 @@
-defmodule Kagi.ErrorTest do
+defmodule JidoKeys.ErrorTest do
   @moduledoc """
-  Tests for Kagi error handling.
+  Tests for JidoKeys error handling.
   """
 
   use ExUnit.Case, async: true
 
-  alias Kagi.Error.{ConfigurationError, InvalidError, NotFoundError, ServerError}
+  alias JidoKeys.Error.{ConfigurationError, InvalidError, NotFoundError, ServerError}
 
   describe "NotFoundError" do
     test "generates proper message" do

@@ -1,35 +1,35 @@
-defmodule Kagi.ServerTest do
+defmodule JidoKeys.ServerTest do
   @moduledoc """
-  Tests for the Kagi.Server GenServer.
+  Tests for the JidoKeys.Server GenServer.
   """
 
   use ExUnit.Case, async: false
 
-  import Kagi.TestHelpers
+  import JidoKeys.TestHelpers
 
   setup do
-    stop_kagi_server()
+    stop_jido_keys_server()
     :ok
   end
 
   describe "GenServer lifecycle" do
     test "starts and stops correctly" do
-      assert {:ok, pid} = Kagi.Server.start_link([])
+      assert {:ok, pid} = JidoKeys.Server.start_link([])
       assert Process.alive?(pid)
       assert GenServer.stop(pid) == :ok
     end
 
     test "initializes ETS table" do
-      start_kagi_server()
-      assert :ets.whereis(:kagi_env_cache) != :undefined
+      start_jido_keys_server()
+      assert :ets.whereis(:jido_keys_env_cache) != :undefined
     end
   end
 
   describe "environment loading" do
     test "loads environment variables" do
       with_env_vars(%{"TEST_SERVER_KEY" => "server_value"}, fn ->
-        start_kagi_server()
-        result = GenServer.call(Kagi.Server, {:get, :test_server_key, nil})
+        start_jido_keys_server()
+        result = GenServer.call(JidoKeys.Server, {:get, :test_server_key, nil})
         assert result == "server_value"
       end)
     end
@@ -41,8 +41,8 @@ defmodule Kagi.ServerTest do
 
       with_app_config(config, fn ->
         with_env_vars(%{"TEST_PRIORITY_KEY" => "env_value"}, fn ->
-          start_kagi_server()
-          result = GenServer.call(Kagi.Server, {:get, :test_priority_key, nil})
+          start_jido_keys_server()
+          result = GenServer.call(JidoKeys.Server, {:get, :test_priority_key, nil})
           assert result == "env_value"
         end)
       end)
@@ -52,10 +52,10 @@ defmodule Kagi.ServerTest do
   describe "key normalization" do
     test "normalizes keys consistently" do
       with_env_vars(%{"Test-Key_123" => "normalized_value"}, fn ->
-        start_kagi_server()
+        start_jido_keys_server()
 
-        result1 = GenServer.call(Kagi.Server, {:get, :test_key_123, nil})
-        result2 = GenServer.call(Kagi.Server, {:get, "test_key_123", nil})
+        result1 = GenServer.call(JidoKeys.Server, {:get, :test_key_123, nil})
+        result2 = GenServer.call(JidoKeys.Server, {:get, "test_key_123", nil})
 
         assert result1 == "normalized_value"
         assert result2 == "normalized_value"
@@ -66,21 +66,21 @@ defmodule Kagi.ServerTest do
   describe "GenServer call handling" do
     test "handles get calls correctly" do
       with_env_vars(%{"EXISTING_KEY" => "existing_value"}, fn ->
-        start_kagi_server()
+        start_jido_keys_server()
 
-        result = GenServer.call(Kagi.Server, {:get, :existing_key, nil})
+        result = GenServer.call(JidoKeys.Server, {:get, :existing_key, nil})
         assert result == "existing_value"
 
-        result = GenServer.call(Kagi.Server, {:get, :missing_key, "default"})
+        result = GenServer.call(JidoKeys.Server, {:get, :missing_key, "default"})
         assert result == "default"
       end)
     end
 
     test "handles list calls" do
       with_env_vars(%{"KEY1" => "value1", "KEY2" => "value2"}, fn ->
-        start_kagi_server()
+        start_jido_keys_server()
 
-        keys = GenServer.call(Kagi.Server, :list)
+        keys = GenServer.call(JidoKeys.Server, :list)
         assert is_list(keys)
         assert "key1" in keys
         assert "key2" in keys
@@ -90,13 +90,13 @@ defmodule Kagi.ServerTest do
 
   describe "reload functionality" do
     test "reloads configuration" do
-      start_kagi_server()
+      start_jido_keys_server()
 
       with_env_vars(%{"RELOAD_TEST_KEY" => "new_value"}, fn ->
-        GenServer.cast(Kagi.Server, {:reload, []})
+        GenServer.cast(JidoKeys.Server, {:reload, []})
         :timer.sleep(50)
 
-        result = GenServer.call(Kagi.Server, {:get, :reload_test_key, nil})
+        result = GenServer.call(JidoKeys.Server, {:get, :reload_test_key, nil})
         assert result == "new_value"
       end)
     end

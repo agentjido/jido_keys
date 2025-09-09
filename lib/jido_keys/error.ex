@@ -1,19 +1,19 @@
-defmodule Kagi.Error do
+defmodule JidoKeys.Error do
   @moduledoc """
-  Error handling for Kagi using Splode error system.
+  Error handling for JidoKeys using Splode error system.
   """
 
   use Splode,
     error_classes: [
-      invalid: Kagi.Error.InvalidError,
-      not_found: Kagi.Error.NotFoundError,
-      config: Kagi.Error.ConfigurationError,
-      server: Kagi.Error.ServerError
+      invalid: JidoKeys.Error.InvalidError,
+      not_found: JidoKeys.Error.NotFoundError,
+      config: JidoKeys.Error.ConfigurationError,
+      server: JidoKeys.Error.ServerError
     ],
-    unknown_error: Kagi.Error.ServerError
+    unknown_error: JidoKeys.Error.ServerError
 end
 
-defmodule Kagi.Error.InvalidError do
+defmodule JidoKeys.Error.InvalidError do
   @moduledoc """
   Error for invalid input or parameters.
   """
@@ -35,7 +35,7 @@ defmodule Kagi.Error.InvalidError do
   end
 end
 
-defmodule Kagi.Error.NotFoundError do
+defmodule JidoKeys.Error.NotFoundError do
   @moduledoc """
   Error for when a configuration key is not found.
   """
@@ -53,7 +53,7 @@ defmodule Kagi.Error.NotFoundError do
   end
 end
 
-defmodule Kagi.Error.ConfigurationError do
+defmodule JidoKeys.Error.ConfigurationError do
   @moduledoc """
   Error for configuration-related issues.
   """
@@ -71,7 +71,7 @@ defmodule Kagi.Error.ConfigurationError do
   end
 end
 
-defmodule Kagi.Error.ServerError do
+defmodule JidoKeys.Error.ServerError do
   @moduledoc """
   Error for GenServer-related issues.
   """

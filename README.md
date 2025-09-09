@@ -1,13 +1,13 @@
-# Kagi
+# JidoKeys
 
-[![Hex.pm](https://img.shields.io/hexpm/v/kagi.svg)](https://hex.pm/packages/kagi)
-[![Documentation](https://img.shields.io/badge/docs-hexdocs-blue.svg)](https://hexdocs.pm/kagi)
-[![License](https://img.shields.io/hexpm/l/kagi.svg)](https://github.com/agentjido/kagi/blob/main/LICENSE)
-[![Build Status](https://img.shields.io/github/actions/workflow/status/agentjido/kagi/ci.yml?branch=main)](https://github.com/agentjido/kagi/actions)
+[![Hex.pm](https://img.shields.io/hexpm/v/jido_keys.svg)](https://hex.pm/packages/jido_keys)
+[![Documentation](https://img.shields.io/badge/docs-hexdocs-blue.svg)](https://hexdocs.pm/jido_keys)
+[![License](https://img.shields.io/hexpm/l/jido_keys.svg)](https://github.com/agentjido/jido_keys/blob/main/LICENSE)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/agentjido/jido_keys/ci.yml?branch=main)](https://github.com/agentjido/jido_keys/actions)
 
 **Centralized configuration and secret management system for Elixir applications**
 
-Kagi provides a robust, hierarchical configuration management system designed specifically for modern Elixir applications. Originally built for the [Jido AI ecosystem](https://github.com/agentjido/jido), Kagi excels at managing sensitive credentials like API keys while supporting any type of configuration value.
+JidoKeys provides a robust, hierarchical configuration management system designed specifically for modern Elixir applications. Originally built for the [Jido AI ecosystem](https://github.com/agentjido/jido), JidoKeys excels at managing sensitive credentials like API keys while supporting any type of configuration value.
 
 ## Features
 
@@ -21,43 +21,43 @@ Kagi provides a robust, hierarchical configuration management system designed sp
 
 ## Installation
 
-Add `kagi` to your list of dependencies in `mix.exs`:
+Add `jido_keys` to your list of dependencies in `mix.exs`:
 
 ```elixir
 def deps do
   [
-    {:kagi, "~> 0.1.0"}
+    {:jido_keys, "~> 0.1.0"}
   ]
 end
 ```
 
-Kagi starts automatically with your application - no additional setup required.
+JidoKeys starts automatically with your application - no additional setup required.
 
 ## Quick Start
 
 ```elixir
 # Get configuration values with optional defaults
-api_key = Kagi.get(:openai_api_key, "fallback_key")
-model = Kagi.get(:model_name, "gpt-4")
+api_key = JidoKeys.get(:openai_api_key, "fallback_key")
+model = JidoKeys.get(:model_name, "gpt-4")
 
 # Check if a value exists and is non-empty
-if Kagi.has?(:openai_api_key) do
+if JidoKeys.has?(:openai_api_key) do
   # Make API call
 end
 
 # Simple retrieval with default
-api_key = Kagi.get(:api_key, "default_key")
+api_key = JidoKeys.get(:api_key, "default_key")
 
 # Raise on missing values
-secret = Kagi.get!(:required_secret)
+secret = JidoKeys.get!(:required_secret)
 
 # List all available configuration keys
-Kagi.list()
+JidoKeys.list()
 ```
 
 ## Configuration Hierarchy
 
-Kagi uses a hierarchical lookup system with clear precedence rules:
+JidoKeys uses a hierarchical lookup system with clear precedence rules:
 
 ```
 1. Process Session Values (highest priority)
@@ -68,7 +68,7 @@ Kagi uses a hierarchical lookup system with clear precedence rules:
 
 ### Environment Variables
 
-Kagi automatically loads environment variables using the [Dotenvy](https://hexdocs.pm/dotenvy) library:
+JidoKeys automatically loads environment variables using the [Dotenvy](https://hexdocs.pm/dotenvy) library:
 
 ```bash
 # .env file
@@ -79,8 +79,8 @@ DATABASE_URL=postgresql://localhost/myapp
 
 ```elixir
 # Access in your application
-Kagi.get(:openai_api_key)    # "sk-1234567890"
-Kagi.get(:database_url)      # "postgresql://localhost/myapp"
+JidoKeys.get(:openai_api_key)    # "sk-1234567890"
+JidoKeys.get(:database_url)      # "postgresql://localhost/myapp"
 ```
 
 ### Livebook Support
@@ -95,8 +95,8 @@ LB_MODEL_NAME=gpt-4
 
 ```elixir
 # Access without the prefix
-Kagi.get(:openai_api_key)  # "sk-1234567890"
-Kagi.get(:model_name)      # "gpt-4"
+JidoKeys.get(:openai_api_key)  # "sk-1234567890"
+JidoKeys.get(:model_name)      # "gpt-4"
 ```
 
 ### Application Configuration
@@ -119,12 +119,12 @@ Set process-specific configuration overrides for testing or temporary changes:
 
 ```elixir
 # Override for current process only
-Kagi.set_session_value(:api_key, "test_key")
-Kagi.get(:api_key)  # Returns "test_key"
+JidoKeys.set_session_value(:api_key, "test_key")
+JidoKeys.get(:api_key)  # Returns "test_key"
 
 # Clear session values
-Kagi.clear_session_value(:api_key)
-Kagi.clear_all_session_values()
+JidoKeys.clear_session_value(:api_key)
+JidoKeys.clear_all_session_values()
 ```
 
 ### Testing Support
@@ -137,10 +137,10 @@ defmodule MyAITest do
 
   setup do
     # Set test credentials for this process only
-    Kagi.set_session_value(:openai_api_key, "test-key")
-    Kagi.set_session_value(:model, "gpt-3.5-turbo")
+    JidoKeys.set_session_value(:openai_api_key, "test-key")
+    JidoKeys.set_session_value(:model, "gpt-3.5-turbo")
     
-    on_exit(fn -> Kagi.clear_all_session_values() end)
+    on_exit(fn -> JidoKeys.clear_all_session_values() end)
     :ok
   end
 
@@ -153,12 +153,12 @@ end
 
 ### Security & Logging
 
-Kagi includes automatic log filtering to prevent credential exposure:
+JidoKeys includes automatic log filtering to prevent credential exposure:
 
 ```elixir
 # Configure in config/config.exs
 config :logger, :console,
-  filters: [Kagi.LogFilter]
+  filters: [JidoKeys.LogFilter]
 ```
 
 The filter automatically redacts:
@@ -169,14 +169,14 @@ The filter automatically redacts:
 
 ### Named Instances
 
-For advanced use cases, run multiple Kagi instances:
+For advanced use cases, run multiple JidoKeys instances:
 
 ```elixir
 # Start additional instances
-{:ok, _pid} = Kagi.Server.start_link(name: :tenant_config)
+{:ok, _pid} = JidoKeys.Server.start_link(name: :tenant_config)
 
 # Use specific instance
-api_key = Kagi.get(:tenant_config, :api_key)
+api_key = JidoKeys.get(:tenant_config, :api_key)
 ```
 
 ## Real-World Examples
@@ -186,8 +186,8 @@ api_key = Kagi.get(:tenant_config, :api_key)
 ```elixir
 defmodule MyAI.Client do
   def openai_request(prompt) do
-    api_key = Kagi.get!(:openai_api_key)
-    model = Kagi.get(:openai_model, "gpt-4")
+    api_key = JidoKeys.get!(:openai_api_key)
+    model = JidoKeys.get(:openai_model, "gpt-4")
     
     # Make API request with retrieved configuration
     HTTPoison.post(
@@ -207,8 +207,8 @@ end
 ```elixir
 defmodule MyApp.Repo do
   def config do
-    database_url = Kagi.get(:database_url)
-    pool_size = Kagi.get(:database_pool_size, "10") |> String.to_integer()
+    database_url = JidoKeys.get(:database_url)
+    pool_size = JidoKeys.get(:database_pool_size, "10") |> String.to_integer()
     
     [
       url: database_url,

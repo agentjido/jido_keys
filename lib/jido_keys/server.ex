@@ -1,4 +1,4 @@
-defmodule Kagi.Server do
+defmodule JidoKeys.Server do
   @moduledoc """
   A GenServer that manages environment variables and application configuration.
   """
@@ -7,7 +7,7 @@ defmodule Kagi.Server do
 
   require Logger
 
-  @env_table :kagi_env_cache
+  @env_table :jido_keys_env_cache
 
   @spec start_link(keyword()) :: GenServer.on_start()
   def start_link(opts \\ []) do
@@ -43,7 +43,7 @@ defmodule Kagi.Server do
       :ets.insert(env_table, {livebook_key, value})
     end)
 
-    Logger.debug("Kagi.Server loaded #{map_size(all_vars)} configuration variables")
+    Logger.debug("JidoKeys.Server loaded #{map_size(all_vars)} configuration variables")
 
     {:ok, %{env_table: env_table}}
   end
@@ -88,7 +88,7 @@ defmodule Kagi.Server do
       :ets.insert(env_table, {livebook_key, value})
     end)
 
-    Logger.debug("Kagi.Server reloaded #{map_size(all_vars)} configuration variables")
+    Logger.debug("JidoKeys.Server reloaded #{map_size(all_vars)} configuration variables")
 
     {:noreply, state}
   end
@@ -132,7 +132,7 @@ defmodule Kagi.Server do
   @doc false
   @spec get_environment() :: atom()
   defp get_environment do
-    Application.get_env(:kagi, :env) || :prod
+    Application.get_env(:jido_keys, :env) || :prod
   end
 
   @doc false
@@ -151,7 +151,7 @@ defmodule Kagi.Server do
   @doc false
   @spec load_from_app_config() :: map()
   defp load_from_app_config do
-    case Application.get_env(:kagi, :keyring) do
+    case Application.get_env(:jido_keys, :keyring) do
       nil ->
         %{}
 
