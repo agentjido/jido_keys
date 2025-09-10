@@ -189,7 +189,6 @@ envs/.dev.overrides.env        # Development overrides
 Minimal external dependencies - only uses:
 - `Dotenvy` for environment file loading
 - `Splode` for error handling
-- `Telemetry` for logging
 
 ## Production Ready
 

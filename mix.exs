@@ -1,7 +1,7 @@
 defmodule JidoKeys.MixProject do
   use Mix.Project
 
-  @version "0.1.0"
+  @version "1.0.0"
 
   def project do
     [
@@ -33,7 +33,7 @@ defmodule JidoKeys.MixProject do
 
   def application do
     [
-      extra_applications: [:logger, :telemetry],
+      extra_applications: [:logger],
       mod: {JidoKeys.Application, []}
     ]
   end
@@ -42,13 +42,11 @@ defmodule JidoKeys.MixProject do
     [
       {:dotenvy, "~> 1.1"},
       {:splode, "~> 0.2"},
-      {:telemetry, "~> 1.0"},
       {:credo, "~> 1.6", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.0", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false},
       {:doctor, "~> 0.22", only: :dev, runtime: false},
-      {:excoveralls, "~> 0.18", only: :test},
-      {:rename_project, "~> 0.1.0"}
+      {:excoveralls, "~> 0.18", only: :test}
     ]
   end
 
