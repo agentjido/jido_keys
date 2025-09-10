@@ -127,27 +127,27 @@ defmodule JidoKeysTest do
   describe "put/2" do
     test "sets values in session store" do
       start_jido_keys_server()
-      
+
       assert JidoKeys.put(:test_session_key, "session_value") == :ok
       assert JidoKeys.get(:test_session_key) == "session_value"
-      
+
       assert JidoKeys.put("string_key", "string_value") == :ok
       assert JidoKeys.get("string_key") == "string_value"
     end
 
     test "overwrites existing values" do
       start_jido_keys_server()
-      
+
       assert JidoKeys.put(:overwrite_key, "original") == :ok
       assert JidoKeys.get(:overwrite_key) == "original"
-      
+
       assert JidoKeys.put(:overwrite_key, "updated") == :ok
       assert JidoKeys.get(:overwrite_key) == "updated"
     end
 
     test "normalizes keys consistently with get" do
       start_jido_keys_server()
-      
+
       assert JidoKeys.put("Test-Key_123", "normalized") == :ok
       assert JidoKeys.get(:test_key_123) == "normalized"
       assert JidoKeys.get("test_key_123") == "normalized"

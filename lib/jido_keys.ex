@@ -154,4 +154,27 @@ defmodule JidoKeys do
   def reload(opts \\ []) do
     GenServer.cast(JidoKeys.Server, {:reload, opts})
   end
+
+  @doc """
+  Safely converts a normalized string key to an atom if it's a known LLM key.
+
+  This prevents memory leaks by only allowing predefined LLM keys to be converted to atoms.
+  Unknown keys are returned as strings.
+
+  ## Examples
+
+      iex> JidoKeys.to_llm_atom("openai_api_key")
+      :openai_api_key
+
+      iex> JidoKeys.to_llm_atom("anthropic_api_key")
+      :anthropic_api_key
+
+      iex> JidoKeys.to_llm_atom("unknown_key")
+      "unknown_key"
+
+  """
+  @spec to_llm_atom(String.t()) :: atom() | String.t()
+  def to_llm_atom(key) when is_binary(key) do
+    JidoKeys.Server.to_llm_atom(key)
+  end
 end

@@ -9,6 +9,31 @@ defmodule JidoKeys.Server do
 
   @env_table :jido_keys_env_cache
 
+  # Hardcoded allowlist of LLM keys that can be safely converted to atoms
+  # This prevents memory leaks from uncontrolled String.to_atom/1 calls
+  @llm_key_allowlist %{
+    "openai_api_key" => :openai_api_key,
+    "openai_api_key_base" => :openai_api_key_base,
+    "anthropic_api_key" => :anthropic_api_key,
+    "cohere_api_key" => :cohere_api_key,
+    "huggingface_api_key" => :huggingface_api_key,
+    "replicate_api_key" => :replicate_api_key,
+    "together_api_key" => :together_api_key,
+    "groq_api_key" => :groq_api_key,
+    "mistral_api_key" => :mistral_api_key,
+    "perplexity_api_key" => :perplexity_api_key,
+    "claude_api_key" => :claude_api_key,
+    "gemini_api_key" => :gemini_api_key,
+    "palm_api_key" => :palm_api_key,
+    "vertex_api_key" => :vertex_api_key,
+    "azure_openai_api_key" => :azure_openai_api_key,
+    "azure_openai_endpoint" => :azure_openai_endpoint,
+    "azure_openai_deployment" => :azure_openai_deployment,
+    "aws_bedrock_access_key" => :aws_bedrock_access_key,
+    "aws_bedrock_secret_key" => :aws_bedrock_secret_key,
+    "aws_bedrock_region" => :aws_bedrock_region
+  }
+
   @spec start_link(keyword()) :: GenServer.on_start()
   def start_link(opts \\ []) do
     GenServer.start_link(__MODULE__, opts, name: __MODULE__)
@@ -148,10 +173,30 @@ defmodule JidoKeys.Server do
   defp normalize_key(key) when is_atom(key), do: key |> Atom.to_string() |> normalize_env_key()
   defp normalize_key(key) when is_binary(key), do: normalize_env_key(key)
 
+  @doc """
+  Safely converts a normalized string key to an atom if it's in the LLM allowlist.
+
+  This prevents memory leaks by only allowing predefined LLM keys to be converted to atoms.
+  Unknown keys are returned as strings.
+
+  ## Examples
+
+      iex> JidoKeys.Server.to_llm_atom("openai_api_key")
+      :openai_api_key
+
+      iex> JidoKeys.Server.to_llm_atom("unknown_key")
+      "unknown_key"
+
+  """
+  @spec to_llm_atom(String.t()) :: atom() | String.t()
+  def to_llm_atom(key) when is_binary(key) do
+    Map.get(@llm_key_allowlist, key, key)
+  end
+
   @doc false
   @spec load_from_app_config() :: map()
   defp load_from_app_config do
-    case Application.get_env(:jido_keys, :keyring) do
+    case Application.get_env(:jido_keys, :keys) do
       nil ->
         %{}
 

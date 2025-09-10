@@ -27,22 +27,22 @@ defmodule JidoKeys.ApplicationTest do
   end
 
   describe "application environment" do
-    test "loads keyring configuration" do
-      original_keyring = Application.get_env(:jido_keys, :keyring)
+    test "loads application configuration" do
+      original_config = Application.get_env(:jido_keys, :keys)
 
       try do
-        keyring_config = %{test_keyring_key: "keyring_value"}
-        Application.put_env(:jido_keys, :keyring, keyring_config)
+        app_config = %{test_config_key: "config_value"}
+        Application.put_env(:jido_keys, :keys, app_config)
 
         Application.stop(:jido_keys)
         Application.start(:jido_keys)
 
-        assert JidoKeys.get(:test_keyring_key) == "keyring_value"
+        assert JidoKeys.get(:test_config_key) == "config_value"
       after
-        if original_keyring do
-          Application.put_env(:jido_keys, :keyring, original_keyring)
+        if original_config do
+          Application.put_env(:jido_keys, :keys, original_config)
         else
-          Application.delete_env(:jido_keys, :keyring)
+          Application.delete_env(:jido_keys, :keys)
         end
 
         Application.stop(:jido_keys)

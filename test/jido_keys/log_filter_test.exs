@@ -9,7 +9,11 @@ defmodule JidoKeys.LogFilterTest do
 
   setup do
     original_config = Application.get_env(:jido_keys, JidoKeys.LogFilter, [])
-    Application.put_env(:jido_keys, JidoKeys.LogFilter, enabled: true, redaction_text: "[REDACTED]")
+
+    Application.put_env(:jido_keys, JidoKeys.LogFilter,
+      enabled: true,
+      redaction_text: "[REDACTED]"
+    )
 
     on_exit(fn ->
       if original_config == [] do

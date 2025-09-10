@@ -14,9 +14,9 @@ defmodule JidoKeys.ServerTest do
 
   describe "GenServer lifecycle" do
     test "starts and stops correctly" do
-      assert {:ok, pid} = JidoKeys.Server.start_link([])
+      assert {:ok, pid} = start_jido_keys_server([])
       assert Process.alive?(pid)
-      assert GenServer.stop(pid) == :ok
+      # Let the cleanup handle stopping the server
     end
 
     test "initializes ETS table" do

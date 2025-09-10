@@ -104,7 +104,7 @@ JidoKeys.get(:"openai-api-key")
 
 ```elixir
 # config/config.exs
-config :jido_keys, :keyring, %{
+config :jido_keys, :keys, %{
   openai_api_key: System.get_env("OPENAI_API_KEY"),
   model_name: "gpt-4",
   temperature: 0.7

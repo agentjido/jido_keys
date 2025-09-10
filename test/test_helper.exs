@@ -63,16 +63,16 @@ defmodule JidoKeys.TestHelpers do
   end
 
   def with_app_config(config, callback) do
-    original_config = Application.get_env(:jido_keys, :keyring)
+    original_config = Application.get_env(:jido_keys, :keys)
 
     try do
-      Application.put_env(:jido_keys, :keyring, config)
+      Application.put_env(:jido_keys, :keys, config)
       callback.()
     after
       if original_config do
-        Application.put_env(:jido_keys, :keyring, original_config)
+        Application.put_env(:jido_keys, :keys, original_config)
       else
-        Application.delete_env(:jido_keys, :keyring)
+        Application.delete_env(:jido_keys, :keys)
       end
     end
   end
@@ -94,7 +94,12 @@ defmodule JidoKeys.TestHelpers do
   defp register_cleanup_for_pid(pid) do
     on_exit(fn ->
       if Process.alive?(pid) do
-        GenServer.stop(pid, :normal, 1000)
+        try do
+          GenServer.stop(pid, :normal, 1000)
+        catch
+          :exit, {:noproc, _} -> :ok
+          :exit, {:normal, _} -> :ok
+        end
       end
     end)
   end
