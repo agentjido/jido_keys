@@ -11,6 +11,15 @@ defmodule JidoKeys.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       aliases: aliases(),
+      test_coverage: [tool: ExCoveralls],
+      preferred_cli_env: [
+        coveralls: :test,
+        "coveralls.detail": :test,
+        "coveralls.post": :test,
+        "coveralls.html": :test,
+        "coveralls.github": :test,
+        "coveralls.json": :test
+      ],
 
       # Docs
       name: "JidoKeys",
@@ -38,6 +47,7 @@ defmodule JidoKeys.MixProject do
       {:dialyxir, "~> 1.0", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false},
       {:doctor, "~> 0.22", only: :dev, runtime: false},
+      {:excoveralls, "~> 0.18", only: :test},
       {:rename_project, "~> 0.1.0"}
     ]
   end
